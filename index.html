@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comparador Consórcio vs. Financiamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #111827; } /* gray-900 */
+      ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; } /* gray-700 */
+      ::-webkit-scrollbar-thumb:hover { background: #4b5563; } /* gray-600 */
+
+      body {
+        background-color: #030712; /* gray-950 fallback */
+        background-image: radial-gradient(circle at top, #1f2937, #111827, #030712);
+      }
+      
+      @keyframes pop-in-highlight {
+        0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        30% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 10px 8px rgba(52, 211, 153, 0.4); }
+        50% { transform: scale(0.98); }
+        100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+      }
+      .animate-pop-in-highlight { animation: pop-in-highlight 0.8s ease-out; }
+
+      @keyframes text-highlight {
+        0%, 100% { color: #ffffff; text-shadow: none; }
+        50% { color: #a7f3d0; text-shadow: 0 0 12px #34d399; }
+      }
+      .animate-text-highlight { animation: text-highlight 0.8s ease-out; }
+
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.7s ease-out forwards;
+      }
+      
+      .tooltip-container {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        cursor: help;
+      }
+      .tooltip-text {
+        visibility: hidden;
+        width: 240px;
+        background-color: #1f2937; /* gray-800 */
+        color: #d1d5db; /* gray-300 */
+        text-align: left;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 6px;
+        padding: 8px 12px;
+        position: absolute;
+        z-index: 10;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -120px; /* Use half of the width to center */
+        opacity: 0;
+        transition: opacity 0.3s;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        border: 1px solid #374151; /* gray-700 */
+      }
+      .tooltip-text::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #374151 transparent transparent transparent;
+      }
+      .tooltip-container:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      @media print {
+        body {
+          background-image: none !important;
+          background-color: #ffffff !important;
+          color: #000000 !important;
+        }
+        header, footer, .controls-column, .history-panel, .print-hide {
+          display: none !important;
+        }
+        .results-column {
+          width: 100%;
+          max-width: 100%;
+          grid-column: span 3 / span 3 !important;
+          padding: 0;
+          margin: 0;
+        }
+        main {
+          display: block !important;
+        }
+        .bg-gray-900\/50, .bg-gradient-to-r, .bg-gradient-to-br, .backdrop-blur-lg, .bg-gray-900\/50 {
+            background: #ffffff !important;
+            border: 1px solid #ccc !important;
+            box-shadow: none !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .text-white, .text-gray-200, .text-gray-300, .text-gray-400, .text-emerald-300, .text-green-300 {
+            color: #000000 !important;
+        }
+        .text-emerald-400, .text-green-400 {
+           color: #059669 !important;
+        }
+        .text-red-400 {
+            color: #ef4444 !important;
+        }
+        .recharts-wrapper, .recharts-surface {
+            width: 100% !important;
+        }
+        .recharts-surface {
+            overflow: visible;
+        }
+        @page {
+          size: A4;
+          margin: 20mm;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1"
+  }
+}
+</script>
+</head>
+  <body class="text-white font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
